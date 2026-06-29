@@ -1,0 +1,20 @@
+@host = http://localhost:5107
+
+### Health check
+GET {{host}}/
+
+### Publish a job onto the JOBS stream
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "payload": "send-welcome-email to bruno.sampaio@dtx-colab.pt"
+}
+
+### Publish a few jobs in a row (run several times to watch the worker compete for them)
+POST {{host}}/jobs
+Content-Type: application/json
+
+{
+  "payload": "resize-image product-1234.png"
+}
